@@ -92,6 +92,24 @@ defmodule AlgoraWeb.UserAuthTest do
     end
   end
 
+  describe "signed_in_path_from_context/1" do
+    test "returns a valid route for personal context" do
+      assert UserAuth.signed_in_path_from_context("personal") == "/bounties"
+    end
+
+    test "returns org dashboard route for org context" do
+      assert UserAuth.signed_in_path_from_context("acme") == "/acme/dashboard"
+    end
+
+    test "returns preview route for well-formed preview context" do
+      assert UserAuth.signed_in_path_from_context("preview/1/owner/repo") == "/go/owner/repo"
+    end
+
+    test "returns a valid route for malformed preview context" do
+      assert UserAuth.signed_in_path_from_context("preview/invalid") == "/bounties"
+    end
+  end
+
   describe "verify_preview_code/2" do
     test "successfully verifies simple id token" do
       id = "123"
